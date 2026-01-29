@@ -1,0 +1,245 @@
+:root {
+    /* Primary */
+    --purple600: hsl(246, 80%, 60%);
+    --orange300: hsl(15, 100%, 70%); /* work */
+    --blue300: hsl(195, 74%, 62%); /* play */
+    --pink400: hsl(348, 100%, 68%); /* study */
+    --green400: hsl(145, 58%, 55%); /* exercise */
+    --purple700: hsl(264, 64%, 52%); /* social */
+    --yellow300: hsl(43, 84%, 65%); /* self care */
+
+    /* Neutral */
+    --navy950: hsl(226, 43%, 10%);
+    --navy900: hsl(235, 46%, 20%);
+    --navy200: hsl(236, 100%, 87%);
+    --purple500: hsl(235, 45%, 61%);
+    --white: hsl(0, 0%, 100%);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-weight: 200;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 50px 20px;
+    font-family: "Rubik", sans-serif;
+    background-color: var(--navy950);
+}
+
+main {
+    width: 100%;
+    max-width: 1070px;
+    display: flex;
+    color: var(--white);
+    gap: 30px;
+
+    & > aside {
+        height: 100%;
+        border-radius: 20px;
+        background-color: var(--navy900);
+        display: grid;
+        gap: 40px;
+        padding-bottom: 20px;
+
+        & > .profile {
+            height: 100%;
+            height: 340px;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: var(--purple600);
+            display: grid;
+            align-content: start;
+            gap: 30px;
+
+            & > img {
+                border: 3px solid var(--white);
+                border-radius: 50%;
+            }
+
+            & > .name {
+                & > p {
+                    font-size: 0.8rem;
+                    color: var(--navy200);
+                }
+
+                & > h1 {
+                    font-size: clamp(24px, 2.7vw + 15.3px, 40px);
+                }
+            }
+        }
+
+        & > .timeline {
+            margin-left: 20px;
+            display: grid;
+            gap: 20px;
+
+            & > p {
+                color: var(--navy200);
+                width: fit-content;
+
+                &.active {
+                    color: var(--white);
+                }
+
+                &:hover {
+                    color: var(--white);
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    & > .dashboard {
+        width: 100%;
+        max-width: 790px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+
+        & > .card {
+            height: 238px;
+            border-radius: 15px;
+            display: grid;
+            align-items: end;
+            position: relative;
+
+            &.work {
+                background-color: var(--orange300);
+            }
+
+            &.play {
+                background-color: var(--blue300);
+            }
+
+            &.study {
+                background-color: var(--pink400);
+            }
+
+            &.exercise {
+                background-color: var(--green400);
+            }
+
+            &.social {
+                background-color: var(--purple700);
+            }
+
+            &.self-care {
+                background-color: var(--yellow300);
+            }
+
+            & > img {
+                position: absolute;
+                top: 0;
+                right: 20px;
+            }
+
+            & > .card-info {
+                width: 100%;
+                height: 180px;
+                padding: 20px;
+                display: grid;
+                gap: 15px;
+                border-radius: 15px;
+                background-color: var(--navy900);
+                z-index: 2;
+
+                & > .row {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    & > img {
+                        cursor: pointer;
+                    }
+                }
+
+                & > .time {
+                    display: grid;
+                    gap: 15px;
+
+                    & > h1 {
+                        font-size: clamp(30px, 4.7vw + 15px, 65px);
+                    }
+
+                    & > p {
+                        color: var(--navy200);
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 900px) {
+    main {
+        display: grid;
+        max-width: 700px;
+
+        & > aside {
+            & > .profile {
+                display: flex;
+                height: fit-content;
+
+                & > .name {
+                    display: grid;
+                    align-content: center;
+                }
+            }
+
+            & > .timeline {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        & > .dashboard {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+}
+
+@media screen and (max-width: 530px) {
+    main {
+        & > aside {
+            & > .profile {
+                padding: 20px 10px;
+                gap: 20px;
+
+                & > img {
+                    width: 50px;
+                    height: 50px;
+                }
+
+                & > .name {
+                    & > h1 {
+                        font-size: 24px;
+                    }
+                }
+            }
+        }
+
+        & > .dashboard {
+            grid-template-columns: 1fr;
+
+            & > .card {
+                height: 180px;
+
+                & > .card-info {
+                    height: 130px;
+
+                    & > .time {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    }
+                }
+            }
+        }
+    }
+}
