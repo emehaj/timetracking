@@ -1,10 +1,9 @@
-const daily = document.querySelector(".daily");
-const weekly = document.querySelector(".weekly");
-const monthly = document.querySelector(".monthly");
 const allP = document.querySelectorAll(".timeline p");
 const dashboard = document.querySelector(".dashboard");
 
 let filter = "daily";
+
+let cachedData = [];
 
 async function getDashboardData(url) {
     try {
@@ -14,9 +13,7 @@ async function getDashboardData(url) {
             throw new Error(`Error status: ${response.status}`);
         }
 
-        const data = await response.json();
-
-        return data;
+        return response.json();
     } catch (error) {
         console.error("Fetch failed: ", error);
 
@@ -24,12 +21,21 @@ async function getDashboardData(url) {
     }
 }
 
-async function printDashboard() {
-    const data = await getDashboardData("./data.json");
+async function init() {
+    try {
+        cachedData = await getDashboardData("./data.json");
+        printDashboard();
+    } catch (error) {
+        console.error("Dashboard failed to load:", error);
+    }
+}
 
+init();
+
+function printDashboard() {
     dashboard.innerHTML = "";
 
-    data.forEach((d) => {
+    cachedData.forEach((d) => {
         const card = document.createElement("div");
         card.classList.add("card");
         card.classList.add(`${d.title.toLowerCase().split(" ").join("-")}`);
@@ -40,8 +46,8 @@ async function printDashboard() {
         img.width = "70";
         img.height = "70";
 
-        const card_Info = document.createElement("div");
-        card_Info.classList.add("card-info");
+        const cardInfo = document.createElement("div");
+        cardInfo.classList.add("card-info");
 
         const row = document.createElement("div");
         row.classList.add("row");
@@ -63,68 +69,29 @@ async function printDashboard() {
         const h1 = document.createElement("h1");
         const previous = document.createElement("p");
 
-        if (filter === "daily") {
-            h1.textContent = `${d.timeframes.daily.current}hrs`;
+        const timeframe = d.timeframes[filter];
 
-            previous.textContent = `Last Day - ${d.timeframes.daily.previous}hrs`;
-        }
-
-        if (filter === "weekly") {
-            h1.textContent = `${d.timeframes.weekly.current}hrs`;
-
-            previous.textContent = `Last Week - ${d.timeframes.weekly.previous}hrs`;
-        }
-
-        if (filter === "monthly") {
-            h1.textContent = `${d.timeframes.monthly.current}hrs`;
-
-            previous.textContent = `Last Month - ${d.timeframes.monthly.previous}hrs`;
-        }
+        h1.textContent = `${timeframe.current}hrs`;
+        previous.textContent = `Last Day - ${timeframe.previous}hrs`;
 
         time.append(h1, previous);
 
-        card_Info.append(row, time);
+        cardInfo.append(row, time);
 
-        card.append(img, card_Info);
+        card.append(img, cardInfo);
 
         dashboard.appendChild(card);
     });
 }
 
-printDashboard();
+allP.forEach((p) => {
+    p.addEventListener("click", (e) => {
+        document.querySelector(".active")?.classList.remove("active");
 
-daily.addEventListener("click", () => {
-    filter = "daily";
+        filter = e.target.textContent.toLowerCase();
 
-    allP.forEach((p) => {
-        p.classList.remove("active");
+        e.target.classList.add("active");
+
+        printDashboard();
     });
-
-    daily.classList.add("active");
-
-    printDashboard();
-});
-
-weekly.addEventListener("click", () => {
-    filter = "weekly";
-
-    allP.forEach((p) => {
-        p.classList.remove("active");
-    });
-
-    weekly.classList.add("active");
-
-    printDashboard();
-});
-
-monthly.addEventListener("click", () => {
-    filter = "monthly";
-
-    allP.forEach((p) => {
-        p.classList.remove("active");
-    });
-
-    monthly.classList.add("active");
-
-    printDashboard();
 });
